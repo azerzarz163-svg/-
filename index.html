@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لقمة مغربية - سناك مغربي أصيل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c0392b;
+            --secondary: #e67e22;
+            --gold: #f39c12;
+            --bg: #fdfaf3;
+            --card: #ffffff;
+            --text: #4a3b2f;
+            --light-text: #6b5b4f;
+            --border: #e8d5b7;
+            --success: #25D366;
+            --shadow: 0 8px 25px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0ebe0;
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* ========== شريط التنقل ========== */
+        .navbar {
+            background: linear-gradient(135deg, #c0392b, #e67e22);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            flex-wrap: wrap;
+        }
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .nav-links button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        .nav-links button:hover,
+        .nav-links button.active {
+            background: white;
+            color: var(--primary);
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* ========== الحاوية الرئيسية ========== */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 25px 20px;
+        }
+
+        /* ========== الهيدر ========== */
+        .header-banner {
+            text-align: center;
+            background: linear-gradient(135deg, #c0392b, #e67e22);
+            color: white;
+            padding: 35px 20px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        .header-banner h1 {
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header-banner p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .offer-banner {
+            background: var(--gold);
+            color: #3e2723;
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+        @keyframes pulse {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* ========== التبويبات ========== */
+        .tabs-container {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .tab-buttons {
+            display: flex;
+            border-bottom: 2px solid var(--border);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .tab-buttons::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            padding: 16px 28px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--light-text);
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        .tab-btn:hover { color: var(--primary); background: #fff5f0; }
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--secondary);
+            background: #fff5f0;
+        }
+        .tab-content {
+            display: none;
+            padding: 30px 25px;
+            animation: fadeIn 0.4s ease;
+        }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== قائمة الطعام ========== */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 12px auto;
+            border-radius: 2px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 22px;
+        }
+        .menu-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding-bottom: 20px;
+            border: 2px solid transparent;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: var(--gold);
+        }
+        .menu-card .img-container {
+            height: 180px;
+            background: linear-gradient(45deg, #f5e6d3, #e8d5b7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .menu-card .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .menu-card h3 {
+            margin: 15px 0 5px;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        .menu-card .desc {
+            color: var(--light-text);
+            padding: 0 15px;
+            font-size: 0.9rem;
+            min-height: 45px;
+        }
+        .menu-card .price {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 8px 0;
+        }
+        .menu-card .add-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        .menu-card .add-btn:hover {
+            background: #d35400;
+            transform: scale(1.05);
+        }
+
+        /* ========== نموذج الطلب ========== */
+        .order-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 25px;
+        }
+        @media (max-width: 768px) {
+            .order-layout { grid-template-columns: 1fr; }
+        }
+        .form-card {
+            background: #fdfaf3;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 25px;
+        }
+        .form-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            background: white;
+            transition: border 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .order-summary-box {
+            background: linear-gradient(135deg, #c0392b, #e67e22);
+            color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            min-height: 200px;
+        }
+        .order-summary-box h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+        .order-summary-box .summary-item {
+            background: rgba(255,255,255,0.1);
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .order-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+        .order-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            justify-content: space-between;
+        }
+        .total-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffd700;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            font-size: 1.2rem;
+        }
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: scale(1.02);
+        }
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+        }
+        .btn-secondary:hover { background: #d4c4a8; }
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-danger:hover { background: #c0392b; }
+        .btn-small {
+            width: auto;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        /* ========== من نحن ========== */
+        .about-container {
+            text-align: center;
+        }
+        .about-text {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            line-height: 2;
+        }
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .feature-card {
+            background: white;
+            padding: 25px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 220px;
+            text-align: center;
+            border-top: 4px solid var(--secondary);
+        }
+        .feature-card .icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .feature-card h3 {
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        /* ========== اتصل بنا ========== */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .contact-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .contact-card .icon {
+            font-size: 2.5rem;
+        }
+
+        /* ========== الفوتر ========== */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8b7a6b;
+            margin-top: 40px;
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+
+        /* ========== إشعار ========== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            z-index: 9999;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .toast.success { background: #27ae60; }
+        .toast.error { background: #e74c3c; }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateX(-50%) translateY(30px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        /* ========== استجابة ========== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.show { display: flex; flex-direction: column; width: 100%; margin-top: 15px; }
+            .mobile-menu-btn { display: block; }
+            .header-banner h1 { font-size: 2rem; }
+            .tab-btn { padding: 12px 16px; font-size: 0.85rem; }
+            .menu-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+            .menu-card .img-container { height: 130px; font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== شريط التنقل ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">🥘 لقمة مغربية</a>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <div class="nav-links" id="navLinks">
+                <button class="active" onclick="switchTab('menu', this)">📜 القائمة</button>
+                <button onclick="switchTab('order', this)">🛒 تقديم طلب</button>
+                <button onclick="switchTab('about', this)">👨‍🍳 من نحن</button>
+                <button onclick="switchTab('contact', this)">📞 اتصل بنا</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== المحتوى الرئيسي ==================== -->
+    <div class="main-container">
+
+        <!-- الهيدر -->
+        <div class="header-banner">
+            <h1>🥘 لقمة مغربية</h1>
+            <p>أصالة الطعم المغربي في كل لقمة</p>
+        </div>
+        <div class="offer-banner">
+            🎉 عرض الافتتاح: توصيل مجاني للطلبات فوق 50 درهم! 🎉
+        </div>
+
+        <!-- التبويبات -->
+        <div class="tabs-container">
+
+            <!-- ========== تبويب القائمة ========== -->
+            <div class="tab-content active" id="tab-menu">
+                <h2 class="section-title">🍽️ قائمتنا الشهية</h2>
+                <div class="menu-grid" id="menuGrid">
+                    <!-- تُملأ عبر JavaScript -->
+                </div>
+            </div>
+
+            <!-- ========== تبويب الطلب ========== -->
+            <div class="tab-content" id="tab-order">
+                <h2 class="section-title">🛒 تقديم طلب جديد</h2>
+                <div class="order-layout">
+                    <!-- معلومات الزبون -->
+                    <div class="form-card">
+                        <h3>👤 معلومات الزبون</h3>
+                        <div class="form-group">
+                            <label>الاسم الكامل *</label>
+                            <input type="text" id="customerName" placeholder="أدخل اسمك الكامل..." required>
+                        </div>
+                        <div class="form-group">
+                            <label>رقم الهاتف *</label>
+                            <input type="tel" id="customerPhone" placeholder="06XXXXXXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label>طريقة الاستلام</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="delivery" value="pickup" checked onchange="toggleAddress()"> استلام من المحل</label>
+                                <label><input type="radio" name="delivery" value="delivery" onchange="toggleAddress()"> توصيل</label>
+                            </div>
+                        </div>
+                        <div class="form-group" id="addressGroup" style="display:none;">
+                            <label>العنوان (للتوصيل)</label>
+                            <input type="text" id="customerAddress" placeholder="العنوان الكامل...">
+                        </div>
+                        <div class="form-group">
+                            <label>اختر الصنف</label>
+                            <select id="itemSelect">
+                                <!-- تُملأ عبر JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group" style="display:flex;gap:10px;align-items:end;">
+                            <div style="flex:1;">
+                                <label>الكمية</label>
+                                <input type="number" id="itemQuantity" value="1" min="1" max="20" style="width:80px;">
+                            </div>
+                            <button class="btn btn-small btn-secondary" onclick="addToOrder()" style="margin:0;">➕ أضف</button>
+                        </div>
+                        <div class="form-group">
+                            <label>ملاحظات إضافية</label>
+                            <textarea id="orderNotes" rows="2" placeholder="أي ملاحظات خاصة..."></textarea>
+                        </div>
+                        <button class="btn btn-danger btn-small" onclick="clearOrder()">🗑️ مسح الطلب</button>
+                    </div>
+
+                    <!-- ملخص الطلب -->
+                    <div class="order-summary-box" id="orderSummaryBox">
+                        <h3>📋 ملخص طلبك</h3>
+                        <p id="noOrderMsg">لا توجد طلبات حتى الآن</p>
+                        <ul class="order-list" id="orderList" style="display:none;"></ul>
+                        <div class="total-price" id="totalPrice">💰 المجموع: 0 درهم</div>
+                        <div style="margin-top:15px;text-align:center;">
+                            <button class="btn btn-whatsapp" onclick="sendToWhatsApp()">
+                                📲 أرسل الطلب عبر واتساب
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== تبويب من نحن ========== -->
+            <div class="tab-content" id="tab-about">
+                <div class="about-container">
+                    <h2 class="section-title">👨‍🍳 قصتنا</h2>
+                    <p class="about-text">
+                        "لقمة مغربية" بدأت من مطبخ منزلي صغير، بشغف تقديم ألذ السناكات التقليدية المغربية.
+                        كل أطباقنا تُحضّر يومياً بمكونات طازجة ووصفات أصيلة توارثناها.
+                        هدفنا أن ننقلك إلى أزقة المغرب العتيقة مع كل قضمة.
+                    </p>
+                    <div class="features">
+                        <div class="feature-card">
+                            <div class="icon">🥬</div>
+                            <h3>طازج يومياً</h3>
+                            <p>مكونات طازجة من السوق المحلي</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon">🧾</div>
+                            <h3>وصفات أصلية</h3>
+                            <p>وصفات تقليدية متوارثة</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon">🛵</div>
+                            <h3>توصيل سريع</h3>
+                            <p>توصيل في أقل من 30 دقيقة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== تبويب اتصل بنا ========== -->
+            <div class="tab-content" id="tab-contact">
+                <h2 class="section-title">📞 اتصل بنا</h2>
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="icon">📍</div>
+                        <h3>العنوان</h3>
+                        <p>شارع محمد الخامس، الدار البيضاء، المغرب</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="icon">📞</div>
+                        <h3>الهاتف</h3>
+                        <p>0522XXXXXX</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="icon">📱</div>
+                        <h3>واتساب</h3>
+                        <p>06XXXXXXXX</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="icon">🕐</div>
+                        <h3>ساعات العمل</h3>
+                        <p>10:00 - 22:00 يومياً</p>
+                    </div>
+                </div>
+                <div class="form-card" style="margin-top:20px;">
+                    <h3>📧 أرسل لنا رسالة</h3>
+                    <div class="form-group">
+                        <label>الاسم</label>
+                        <input type="text" id="contactName" placeholder="اسمك الكريم">
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="contactEmail" placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>رسالتك</label>
+                        <textarea id="contactMessage" rows="3" placeholder="اكتب رسالتك هنا..."></textarea>
+                    </div>
+                    <button class="btn btn-secondary" onclick="sendContactMessage()">إرسال الرسالة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>© 2025 لقمة مغربية - جميع الحقوق محفوظة | الدار البيضاء، المغرب</p>
+        <p>🍽️ أصالة الطعم المغربي في كل لقمة 🍽️</p>
+    </footer>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        // ========== بيانات القائمة ==========
+        const menuItems = [
+            { name: "بيصارة", emoji: "🥣", desc: "شوربة الفول المجفف التقليدية بزيت الزيتون والكمون", price: 15 },
+            { name: "بريوات باللحم", emoji: "🥟", desc: "مثلثات محشوة باللحم المفروم والبهارات، مقلية ومقرمشة", price: 20 },
+            { name: "بريوات بالدجاج والجبن", emoji: "🧀", desc: "بريوات محشوة بالدجاج والجبن الذائب", price: 22 },
+            { name: "بيض بالزعتر", emoji: "🍳", desc: "بيض بلدي طازج مع الزعتر البري وزيت الزيتون الفاخر", price: 12 },
+            { name: "مسمن بالعسل", emoji: "🍯", desc: "فطائر مغربية مورقة تذوب في الفم، تقدم مع العسل الطبيعي", price: 10 },
+            { name: "حرشة (خبز السميد)", emoji: "🌾", desc: "خبز السميد التقليدي الهش، مثالي مع الشاي", price: 8 },
+            { name: "سفنج مغربي", emoji: "🍩", desc: "دونات مغربي طري ومقرمش، يقدم ساخناً مع السكر", price: 7 },
+            { name: "شاي مغربي", emoji: "🍵", desc: "شاي أخضر بالنعناع الطازج، مشروب الضيافة الأصيل", price: 8 },
+            { name: "عصير برتقال طازج", emoji: "🍊", desc: "عصير برتقال بلدي طازج ومعصور يدوياً", price: 15 },
+        ];
+
+        // ========== حالة الطلب ==========
+        let currentOrder = []; // [{name, quantity, price}]
+
+        // ⚠️ غير هذا الرقم إلى رقم واتساب الخاص بك بصيغة دولية
+        const WHATSAPP_NUMBER = "212600000000";
+
+        // ========== تهيئة الصفحة ==========
+        function initMenu() {
+            const menuGrid = document.getElementById('menuGrid');
+            const itemSelect = document.getElementById('itemSelect');
+
+            menuItems.forEach(item => {
+                // بطاقة القائمة
+                const card = document.createElement('div');
+                card.className = 'menu-card';
+                card.innerHTML = `
+                    <div class="img-container">
+                        <span>${item.emoji}</span>
+                        <span class="badge">الأكثر طلباً</span>
+                    </div>
+                    <h3>${item.emoji} ${item.name}</h3>
+                    <p class="desc">${item.desc}</p>
+                    <p class="price">${item.price} درهم</p>
+                    <button class="add-btn" onclick="quickAdd('${item.name}', ${item.price})">➕ أضف إلى الطلب</button>
+                `;
+                menuGrid.appendChild(card);
+
+                // خيار في القائمة المنسدلة
+                const option = document.createElement('option');
+                option.value = item.name;
+                option.textContent = `${item.name} - ${item.price} درهم`;
+                option.dataset.price = item.price;
+                itemSelect.appendChild(option);
+            });
+        }
+
+        // ========== التبويبات ==========
+        function switchTab(tabName, btn) {
+            // إخفاء كل المحتويات
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            // إظهار التبويب المطلوب
+            document.getElementById('tab-' + tabName).classList.add('active');
+
+            // تحديث أزرار الناف
+            document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            // إغلاق القائمة المنسدلة في الجوال
+            document.getElementById('navLinks').classList.remove('show');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+
+        // ========== إظهار/إخفاء العنوان ==========
+        function toggleAddress() {
+            const isDelivery = document.querySelector('input[name="delivery"]:checked').value === 'delivery';
+            document.getElementById('addressGroup').style.display = isDelivery ? 'block' : 'none';
+            updateOrderSummary();
+        }
+
+        // ========== إضافة إلى الطلب ==========
+        function addToOrder() {
+            const select = document.getElementById('itemSelect');
+            const quantity = parseInt(document.getElementById('itemQuantity').value) || 1;
+
+            if (!select.value) {
+                showToast('⚠️ الرجاء اختيار صنف', 'error');
+                return;
+            }
+
+            const itemName = select.value;
+            const itemPrice = parseInt(select.options[select.selectedIndex].dataset.price);
+
+            // التحقق إذا كان الصنف موجوداً مسبقاً
+            const existing = currentOrder.find(i => i.name === itemName);
+            if (existing) {
+                existing.quantity += quantity;
+            } else {
+                currentOrder.push({ name: itemName, quantity: quantity, price: itemPrice });
+            }
+
+            document.getElementById('itemQuantity').value = 1;
+            updateOrderSummary();
+            showToast(`✅ تمت إضافة: ${quantity}x ${itemName}`, 'success');
+        }
+
+        function quickAdd(name, price) {
+            const existing = currentOrder.find(i => i.name === name);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                currentOrder.push({ name: name, quantity: 1, price: price });
+            }
+            updateOrderSummary();
+            showToast(`✅ تمت إضافة: ${name}`, 'success');
+            // التبديل إلى تبويب الطلب
+            document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.nav-links button')[1].classList.add('active');
+            switchTab('order', document.querySelectorAll('.nav-links button')[1]);
+        }
+
+        // ========== مسح الطلب ==========
+        function clearOrder() {
+            currentOrder = [];
+            updateOrderSummary();
+            showToast('🗑️ تم مسح الطلب', 'success');
+        }
+
+        // ========== تحديث ملخص الطلب ==========
+        function updateOrderSummary() {
+            const orderList = document.getElementById('orderList');
+            const noOrderMsg = document.getElementById('noOrderMsg');
+            const totalPrice = document.getElementById('totalPrice');
+
+            if (currentOrder.length === 0) {
+                orderList.style.display = 'none';
+                noOrderMsg.style.display = 'block';
+                totalPrice.textContent = '💰 المجموع: 0 درهم';
+                return;
+            }
+
+            noOrderMsg.style.display = 'none';
+            orderList.style.display = 'block';
+            orderList.innerHTML = '';
+
+            let subtotal = 0;
+            currentOrder.forEach(item => {
+                const li = document.createElement('li');
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                li.innerHTML = `
+                    <span>${item.quantity}x ${item.name}</span>
+                    <span>${itemTotal} درهم</span>
+                `;
+                orderList.appendChild(li);
+            });
+
+            // رسوم التوصيل
+            const isDelivery = document.querySelector('input[name="delivery"]:checked').value === 'delivery';
+            let deliveryFee = 0;
+            let deliveryText = '';
+
+            if (isDelivery) {
+                deliveryFee = (subtotal >= 50) ? 0 : 10;
+                deliveryText = deliveryFee === 0 ? ' (توصيل مجاني)' : ' (+10 دراهم توصيل)';
+            }
+
+            const total = subtotal + deliveryFee;
+            totalPrice.innerHTML = `💰 المجموع: ${total} درهم${deliveryText}`;
+        }
+
+        // ========== إرسال إلى واتساب ==========
+        function sendToWhatsApp() {
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+
+            if (!name || !phone) {
+                showToast('⚠️ الرجاء إدخال الاسم ورقم الهاتف', 'error');
+                return;
+            }
+
+            if (currentOrder.length === 0) {
+                showToast('⚠️ الرجاء إضافة صنف واحد على الأقل', 'error');
+                return;
+            }
+
+            const isDelivery = document.querySelector('input[name="delivery"]:checked').value === 'delivery';
+            const address = document.getElementById('customerAddress').value.trim();
+            const notes = document.getElementById('orderNotes').value.trim();
+
+            // حساب المجموع
+            let subtotal = 0;
+            let orderText = '';
+            currentOrder.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                orderText += `  - ${item.quantity}x ${item.name} (${itemTotal} درهم)\n`;
+            });
+
+            let deliveryFee = 0;
+            if (isDelivery) {
+                deliveryFee = (subtotal >= 50) ? 0 : 10;
+            }
+            const total = subtotal + deliveryFee;
+
+            const now = new Date().toLocaleString('ar-MA');
+            const deliveryMethod = isDelivery ? 'توصيل' : 'استلام من المحل';
+            const deliveryInfo = isDelivery ? `📍 العنوان: ${address || 'غير محدد'}\n🛵 رسوم التوصيل: ${deliveryFee === 0 ? 'مجاني' : deliveryFee + ' درهم'}` : '📍 استلام من المحل';
+
+            const message = `🛎️ *طلب جديد من لقمة مغربية*\n━━━━━━━━━━━━━━━━━━━━\n📅 *التاريخ:* ${now}\n👤 *الاسم:* ${name}\n📞 *الهاتف:* ${phone}\n🛵 *طريقة الاستلام:* ${deliveryMethod}\n${deliveryInfo}\n━━━━━━━━━━━━━━━━━━━━\n📋 *الطلبات:*\n${orderText}━━━━━━━━━━━━━━━━━━━━\n💰 *المجموع الكلي:* ${total} درهم\n━━━━━━━━━━━━━━━━━━━━\n📝 *ملاحظات:* ${notes || 'لا يوجد'}`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+            showToast('✅ سيتم توجيهك إلى واتساب لإكمال الطلب', 'success');
+        }
+
+        // ========== إرسال رسالة الاتصال ==========
+        function sendContactMessage() {
+            const name = document.getElementById('contactName').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+
+            if (!message) {
+                showToast('⚠️ الرجاء كتابة رسالة', 'error');
+                return;
+            }
+
+            showToast(`✅ شكراً ${name || 'لك'}! تم استلام رسالتك. سنتواصل معك قريباً.`, 'success');
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactMessage').value = '';
+        }
+
+        // ========== إشعار Toast ==========
+        function showToast(msg, type) {
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ========== بدء التشغيل ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            initMenu();
+            updateOrderSummary();
+        });
+
+        // الاستماع لتغيير طريقة التوصيل
+        document.querySelectorAll('input[name="delivery"]').forEach(radio => {
+            radio.addEventListener('change', updateOrderSummary);
+        });
+    </script>
+
+</body>
+</html>
